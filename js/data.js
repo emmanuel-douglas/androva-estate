@@ -14,7 +14,18 @@ export const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
 export const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
 /* ---------- Demo dataset ---------- */
+import { supabase } from './supabase.js';
 
+supabase.from('Properties')
+  .select('id')
+  .limit(1)
+  .then(({ data, error }) => {
+    if (error) {
+      console.error('Androva connection failed:', error);
+    } else {
+      console.log('Androva connected:', data);
+    }
+  });
 // [title, price, area, city, category, type, featured, verified, date, ownerName, ownerType, features, description]
 const SEED = [
   ['Modern Three-Bedroom House', 450000, 'Area 49', 'Lilongwe', 'Houses', 'rent', true, true, '2026-12-18', 'Thoko Demo', 'Landlord', ['3 bedrooms', '2 bathrooms', 'Fenced yard', 'Water tank'], 'A bright family house with a fitted kitchen and a walled garden.'],
