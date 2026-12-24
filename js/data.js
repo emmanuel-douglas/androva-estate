@@ -6,16 +6,9 @@
  * Every property, owner, agent and conversation below is fictional.
  */
 
-export const CATEGORIES = ['Land', 'Houses', 'Apartments', 'Shops'];
-export const LISTING_TYPES = { rent: 'For Rent', sale: 'For Sale' };
-export const ACCOUNT_TYPES = ['Property Seeker', 'Landlord', 'Agent', 'Business'];
-export const LISTING_STATUSES = { draft: 'Draft', ready: 'Ready to publish', closed: 'Rented or sold' };
-export const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
-export const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
-
-/* ---------- Demo dataset ---------- */
 import { supabase } from './supabase.js';
 
+// Temporary connection test. Remove it once real queries are in place.
 supabase.from('Properties')
   .select('id')
   .limit(1)
@@ -26,6 +19,16 @@ supabase.from('Properties')
       console.log('Androva connected:', data);
     }
   });
+
+export const CATEGORIES = ['Land', 'Houses', 'Apartments', 'Shops'];
+export const LISTING_TYPES = { rent: 'For Rent', sale: 'For Sale' };
+export const ACCOUNT_TYPES = ['Property Seeker', 'Landlord', 'Agent', 'Business'];
+export const LISTING_STATUSES = { draft: 'Draft', ready: 'Ready to publish', closed: 'Rented or sold' };
+export const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
+export const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+
+/* ---------- Demo dataset ---------- */
+
 // [title, price, area, city, category, type, featured, verified, date, ownerName, ownerType, features, description]
 const SEED = [
   ['Modern Three-Bedroom House', 450000, 'Area 49', 'Lilongwe', 'Houses', 'rent', true, true, '2026-12-18', 'Thoko Demo', 'Landlord', ['3 bedrooms', '2 bathrooms', 'Fenced yard', 'Water tank'], 'A bright family house with a fitted kitchen and a walled garden.'],
