@@ -1,3 +1,3 @@
 // Supabase > Project Settings > API. Use ONLY the publishable (or anon) key.
-export const SUPABASE_URL = 'PASTE_PROJECT_URL';
-export const SUPABASE_KEY = 'PASTE_PUBLISHABLE_KEY';
+export const SUPABASE_URL = 'https://crwyohqegsjztkycduuu.supabase.co';
+export const SUPABASE_KEY = 'sb_publishable_VFhCtdOT65y0S1Tk4Mhsuw_s0JXfbMj';
