@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Androva Estate | Find your dream home in Malawi</title>
+  <meta name="description" content="Discover houses, apartments, land and shops with Androva Estate.">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#listings">Skip to listings</a>
+
+  <!-- ========== HEADER ========== -->
+  <header class="site-header" id="top">
+    <a class="brand" href="#top">Androva Estate</a>
+    <nav class="header-actions" aria-label="Quick actions">
+      <button class="icon-button" type="button" data-open="profile-panel" aria-label="Profile">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+      </button>
+      <button class="icon-button" type="button" data-open="community-panel" aria-label="Community messages">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-6 4z"/></svg>
+      </button>
+      <button class="icon-button" type="button" data-open="side-nav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <h1 id="hero-title">Welcome to Androva Estate.</h1>
+        <p>Discover houses, apartments, land and shops, and find your dream home with ease.</p>
+      </div>
+    </section>
+
+    <div id="search-sentinel"></div>
+
+    <!-- ========== SEARCH SYSTEM ========== -->
+    <section class="search" id="search" aria-label="Property search">
+      <form id="search-form" role="search">
+        <div class="search-bar">
+          <label class="visually-hidden" for="search-keyword">Search properties</label>
+          <input id="search-keyword" name="keyword" type="search" placeholder="Name or area">
+          <button class="button button-quiet" id="filter-toggle" type="button" aria-expanded="false" aria-controls="filter-panel">Filters</button>
+          <button class="button button-primary" type="submit">Search</button>
+        </div>
+
+        <fieldset class="search-quick">
+          <legend class="visually-hidden">Rent or sale</legend>
+          <label><input type="radio" name="status" value="" checked> <span>All</span></label>
+          <label><input type="radio" name="status" value="Rent"> <span>For rent</span></label>
+          <label><input type="radio" name="status" value="Sale"> <span>For sale</span></label>
+        </fieldset>
+
+        <div class="filter-panel" id="filter-panel" hidden>
+          <label>Location
+            <select name="location" id="filter-location"><option value="">All locations</option></select>
+          </label>
+          <label>Category
+            <select name="category" id="filter-category">
+              <option value="">All categories</option>
+              <option>Houses</option>
+              <option>Apartments</option>
+              <option>Land</option>
+              <option>Shops</option>
+            </select>
+          </label>
+          <label>Minimum price (MK)
+            <input name="min" type="number" min="0" inputmode="numeric">
+          </label>
+          <label>Maximum price (MK)
+            <input name="max" type="number" min="0" inputmode="numeric">
+          </label>
+          <label>Sort by
+            <select name="sort">
+              <option value="newest">Newest first</option>
+              <option value="price-low">Price: low to high</option>
+              <option value="price-high">Price: high to low</option>
+            </select>
+          </label>
+          <button class="button button-quiet" type="reset">Clear filters</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ========== CATEGORY NAVIGATION ========== -->
+    <nav class="categories" aria-label="Property categories">
+      <button type="button" data-category="Houses" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg><span>Houses</span>
+      </button>
+      <button type="button" data-category="Apartments" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V3h14v18M3 21h18M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></svg><span>Apartments</span>
+      </button>
+      <button type="button" data-category="Land" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-9 4 6 3-4 5 7zM3 21h18"/></svg><span>Land</span>
+      </button>
+      <button type="button" data-category="Shops" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6zM9 20v-5h6v5"/></svg><span>Shops</span>
+      </button>
+    </nav>
+
+    <p class="demo-note">Preview version: listings, photos and verification badges are samples.</p>
+
+    <!-- ========== FEATURED PROPERTIES ========== -->
+    <section class="section" id="featured" aria-labelledby="featured-title">
+      <h2 id="featured-title">Top House</h2>
+      <div class="featured-track" id="featured-grid"></div>
+    </section>
+
+    <!-- ========== PROPERTY LISTINGS ========== -->
+    <section class="section" id="listings" aria-labelledby="listings-title">
+      <h2 id="listings-title">Latest properties</h2>
+      <p id="result-count" role="status">Loading properties…</p>
+      <div class="bento" id="property-grid"></div>
+      <p class="empty" id="empty-results" hidden>No properties match. Clear filters or try another area.</p>
+    </section>
+  </main>
+
+  <template id="card-template">
+    <article class="card">
+      <button type="button" class="card-button">
+        <img alt="" loading="lazy">
+        <span class="card-body">
+          <span class="tags"><span class="tag card-featured">Featured</span><span class="tag card-type"></span><span class="tag card-verified">Verified</span></span>
+          <span class="card-title"></span>
+          <span class="card-price"></span>
+          <span class="card-location"></span>
+        </span>
+      </button>
+    </article>
+  </template>
+
+  <!-- ========== PROPERTY DETAILS ========== -->
+  <dialog class="panel panel-wide" id="details-panel" aria-labelledby="details-title">
+    <div class="panel-inner">
+      <button class="button button-quiet" type="button" data-close>Back to listings</button>
+      <div class="gallery">
+        <img id="details-photo" alt="">
+        <div class="thumbs" id="details-thumbs"></div>
+      </div>
+      <h2 id="details-title"></h2>
+      <p class="details-price" id="details-price"></p>
+      <p id="details-meta"></p>
+      <p id="details-description"></p>
+      <h3>Landlord</h3>
+      <p id="details-landlord"></p>
+      <p id="details-verification"></p>
+      <button class="button button-primary" id="contact-owner" type="button">Contact owner</button>
+      <p id="contact-result" role="status"></p>
+    </div>
+  </dialog>
+
+  <!-- ========== SIDE NAVIGATION ========== -->
+  <dialog class="drawer" id="side-nav" aria-label="Main menu">
+    <div class="panel-inner">
+      <button class="button button-quiet" type="button" data-close>Close menu</button>
+      <nav class="menu-list" aria-label="Main">
+        <a href="#top" data-close>Home</a>
+        <button type="button" data-open="profile-panel">Profile</button>
+        <button type="button" data-open="community-panel">Community Messages</button>
+        <button type="button" data-open="dashboard-panel">Landlord Dashboard</button>
+        <button type="button" data-info="verify">Verify Account</button>
+        <button type="button" data-info="contact-owner">Contact Owner</button>
+        <button type="button" data-info="settings">Settings</button>
+        <button type="button" data-info="privacy">Privacy Policy</button>
+        <button type="button" data-info="terms">Terms and Conditions</button>
+        <button type="button" data-auth="signin" data-signed-out>Sign In</button>
+        <button type="button" data-auth="signup" data-signed-out>Sign Up</button>
+        <button type="button" data-logout data-signed-in hidden>Log Out</button>
+      </nav>
+    </div>
+  </dialog>
+
+  <!-- ========== COMMUNITY MESSAGES ========== -->
+  <dialog class="panel" id="community-panel" aria-labelledby="community-title">
+    <div class="panel-inner">
+      <button class="button button-quiet" type="button" data-close>Close</button>
+      <h2 id="community-title">Community messages</h2>
+      <p class="demo-note">Preview only. Messages stay on this page and disappear when you reload.</p>
+      <ul class="messages" id="message-list" aria-live="polite"></ul>
+      <p class="empty" id="message-empty">No messages yet. Start the conversation.</p>
+      <form class="message-form" id="message-form" novalidate>
+        <label class="visually-hidden" for="message-input">Message</label>
+        <input id="message-input" maxlength="500" placeholder="Write a message">
+        <button class="button button-primary" type="submit">Send</button>
+      </form>
+      <p class="form-message" id="message-error" role="alert"></p>
+    </div>
+  </dialog>
+
+  <!-- ========== AUTHENTICATION INTERFACE ========== -->
+  <dialog class="panel" id="auth-panel" aria-labelledby="auth-title">
+    <div class="panel-inner">
+      <button class="button button-quiet" type="button" data-close>Close</button>
+      <h2 id="auth-title">Welcome back</h2>
+      <p class="demo-note">Accounts aren't connected yet. Use made-up details to preview.</p>
+
+      <form class="stack" id="signin-form" novalidate>
+        <label>Email <input name="email" type="email" autocomplete="off" required></label>
+        <label>Password <input name="password" type="password" autocomplete="off" minlength="8" required></label>
+        <p class="form-message" role="alert"></p>
+        <button class="button button-primary" type="submit">Sign in</button>
+        <button class="link-button" type="button" data-auth="signup">Create an account</button>
+      </form>
+
+      <form class="stack" id="signup-form" novalidate hidden>
+        <label>Name <input name="name" autocomplete="off" required></label>
+        <label>Email <input name="email" type="email" autocomplete="off" required></label>
+        <label>Password (8 characters or more) <input name="password" type="password" autocomplete="off" minlength="8" required></label>
+        <p class="form-message" role="alert"></p>
+        <button class="button button-primary" type="submit">Sign up</button>
+        <button class="link-button" type="button" data-auth="signin">I already have an account</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- ========== PROFILE ========== -->
+  <dialog class="panel" id="profile-panel" aria-labelledby="profile-name">
+    <div class="panel-inner">
+      <button class="button button-quiet" type="button" data-close>Close</button>
+      <div class="avatar" aria-hidden="true"></div>
+      <h2 id="profile-name">Guest</h2>
+      <p id="profile-info">You are not signed in.</p>
+      <div class="menu-list">
+        <button type="button" data-info="verify">Verify account</button>
+        <button type="button" data-open="dashboard-panel">Landlord dashboard</button>
+        <button type="button" data-info="settings">Settings</button>
+        <button type="button" data-auth="signin" data-signed-out>Sign in</button>
+        <button type="button" data-logout data-signed-in hidden>Sign out</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ========== LANDLORD DASHBOARD ========== -->
+  <dialog class="panel panel-wide" id="dashboard-panel" aria-labelledby="dashboard-title">
+    <div class="panel-inner">
+      <button class="button button-quiet" type="button" data-close>Close dashboard</button>
+      <h2 id="dashboard-title">Landlord dashboard</h2>
+      <p id="dashboard-landlord"></p>
+      <p>Account verification: not verified. <button class="link-button" type="button" data-info="verify">How verification works</button></p>
+
+      <dl class="stats">
+        <div><dt>My listings</dt><dd id="stat-total">0</dd></div>
+        <div><dt>Live in preview</dt><dd id="stat-live">0</dd></div>
+        <div><dt>Views (sample)</dt><dd>248</dd></div>
+        <div><dt>Enquiries (sample)</dt><dd>12</dd></div>
+      </dl>
+
+      <figure class="graph">
+        <figcaption>Views in the last 7 days (sample data)</figcaption>
+        <svg id="performance-graph" viewBox="0 0 280 100" role="img" aria-label="Sample bar chart of daily views"></svg>
+      </figure>
+
+      <h3>My Listings</h3>
+      <ul class="my-listings" id="my-listings"></ul>
+      <p class="empty" id="my-empty">You have no listings yet.</p>
+      <button class="button button-primary" id="add-property" type="button">Add property</button>
+
+      <form class="stack" id="property-form" novalidate hidden>
+        <h3 id="property-form-title">Add property</h3>
+        <label>Property title <input name="title" required></label>
+        <label>Category
+          <select name="category" required>
+            <option value="">Choose a category</option>
+            <option>Houses</option><option>Apartments</option><option>Land</option><option>Shops</option>
+          </select>
+        </label>
+        <label>Rent or sale
+          <select name="status" required><option value="">Choose one</option><option>Rent</option><option>Sale</option></select>
+        </label>
+        <label>Location <input name="location" required></label>
+        <label>Price (MK; monthly if renting) <input name="price" type="number" min="1" inputmode="numeric" required></label>
+        <label>Description <textarea name="description" rows="4" required></textarea></label>
+        <label>Landlord name <input name="landlord" required></label>
+        <label>Landlord contact number <input name="phone" type="tel" required></label>
+        <label>Exactly 2 photos, 2 MB combined
+          <input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+        </label>
+        <p id="photo-info" role="status"></p>
+        <p class="form-message" id="property-error" role="alert"></p>
+        <button class="button button-primary" id="property-submit" type="submit">Publish listing</button>
+        <button class="button button-quiet" id="property-cancel" type="button">Cancel</button>
+      </form>
+      <p class="form-success" id="property-success" role="status"></p>
+    </div>
+  </dialog>
+
+  <!-- ========== INFORMATION PANEL ========== -->
+  <dialog class="panel" id="info-panel" aria-labelledby="info-title">
+    <div class="panel-inner">
+      <button class="button button-quiet" type="button" data-close>Close</button>
+      <h2 id="info-title"></h2>
+      <p id="info-text"></p>
+    </div>
+  </dialog>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <p class="brand">ANDROVA ESTATE</p>
+        <p>Find your dream home with ease.</p>
+        <p>A Malawian marketplace for homes, land and shops.</p>
+      </div>
+      <nav aria-label="Explore">
+        <h2>Explore</h2>
+        <a href="#listings" data-jump="Houses">Houses</a>
+        <a href="#listings" data-jump="Apartments">Apartments</a>
+        <a href="#listings" data-jump="Land">Land</a>
+        <a href="#listings" data-jump="Shops">Shops</a>
+      </nav>
+      <nav aria-label="Company">
+        <h2>Company</h2>
+        <button type="button" data-info="about">About Androva Estate</button>
+        <button type="button" data-info="contact">Contact Us</button>
+        <button type="button" data-open="dashboard-panel">Landlord Dashboard</button>
+      </nav>
+      <nav aria-label="Legal">
+        <h2>Legal</h2>
+        <button type="button" data-info="privacy">Privacy Policy</button>
+        <button type="button" data-info="terms">Terms and Conditions</button>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year">2026</span> Androva Estate</p>
+      <button type="button" id="back-to-top">Back to top</button>
+    </div>
+  </footer>
+</body>
+</html>
